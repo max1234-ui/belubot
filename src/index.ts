@@ -5,12 +5,13 @@ config();
 
 const token = process.env.SLACK_BOT_TOKEN;
 const signingSecret = process.env.SLACK_SIGNING_SECRET;
+const appToken = process.env.SLACK_APP_TOKEN;
 
-if (!token || !signingSecret) {
-    throw new Error("Missing SLACK_BOT_TOKEN or SLACK_SIGNING_SECRET in .env");
+if (!token || !signingSecret || !appToken) {
+    throw new Error("Missing SLACK_BOT_TOKEN, SLACK_SIGNING_SECRET or SLACK_APP_TOKEN in .env");
 }
 
-const app = new App({ token, signingSecret });
+const app = new App({ token, signingSecret, appToken, socketMode: true });
 
 (async () => {
 app.event('member_joined_channel', async ({ event, say }) => {
@@ -25,7 +26,7 @@ app.message(/brain/i, async ({ message, say }) => {
     }
 })
 
-await app.start(Number(process.env.PORT) || 3000);
+await app.start();
 
 app.logger.info("belubot is running")
 })();
