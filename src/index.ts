@@ -26,6 +26,11 @@ app.message(/brain/i, async ({ message, say }) => {
     }
 })
 
+app.command("/brain", async ({ ack, say }) => {
+    await ack();
+    await say("brains ".repeat(10).trim());
+});
+
 await app.start();
 
 app.logger.info("belubot is running")
