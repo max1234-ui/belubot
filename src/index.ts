@@ -1,14 +1,16 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
-import { channel } from "node:diagnostics_channel";
 
 config();
 
+const token = process.env.SLACK_BOT_TOKEN;
+const signingSecret = process.env.SLACK_SIGNING_SECRET;
 
-const app = new App({
-    token: process.env.SLACK_BOT_TOKEN,
-    signingSecret: process.env.SLACK_SIGNING_SECRET,
-});
+if (!token || !signingSecret) {
+    throw new Error("Missing SLACK_BOT_TOKEN or SLACK_SIGNING_SECRET in .env");
+}
+
+const app = new App({ token, signingSecret });
 
 (async () => {
 app.event('member_joined_channel', async ({ event, say }) => {
@@ -17,12 +19,13 @@ app.event('member_joined_channel', async ({ event, say }) => {
     }
 })
 
-app.message(/brain/i, async ({ message, say}) =>{
+app.message(/brain/i, async ({ message, say }) => {
     if (message.channel == process.env.CHANNEL_ID) {
         await say("me tooo i LOVEEEEE brains")
     }
 })
-await app.start(process.env.PORT || 3000);
+
+await app.start(Number(process.env.PORT) || 3000);
 
 app.logger.info("belubot is running")
 })();
