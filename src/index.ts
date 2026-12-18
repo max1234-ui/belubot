@@ -1,4 +1,4 @@
-import { App } from "aslack/bolt";
+import { App } from "@slack/bolt";
 import { config } from "dotenv";
 
 config();
